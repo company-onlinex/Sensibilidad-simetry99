@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Ultra Symmetry Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --accent: #00ff88;
+            --bg: #05070a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: 'Share Tech Mono', monospace;
+            background-image: linear-gradient(rgba(0, 255, 136, 0.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .title-aura {
+            font-family: 'Syncopate', sans-serif;
+            text-shadow: 0 0 15px var(--accent);
+        }
+
+        .glass-card {
+            background: rgba(10, 15, 25, 0.9);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+
+        .checkbox-custom {
+            display: none;
+        }
+
+        .checkbox-label {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .checkbox-custom:checked + .checkbox-label {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .value-card {
+            border-left: 3px solid var(--accent);
+            transition: transform 0.2s;
+        }
+
+        .value-card:hover {
+            transform: translateX(5px);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .btn-glitch {
+            background: var(--accent);
+            color: #000;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glitch:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .scanning {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-10 flex flex-col items-center">
+
+    <div class="max-w-6xl w-full">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="title-aura text-3xl md:text-5xl mb-2">INFINITY SYMMETRY</h1>
+            <p class="text-gray-500 tracking-widest uppercase text-xs">Sistema de generación recursiva v4.0</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Panel de Control -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="glass-card p-6 rounded-lg">
+                    <h3 class="text-accent mb-4 uppercase tracking-tighter border-b border-accent/20 pb-2">Configuración</h3>
+                    
+                    <!-- Dispositivo -->
+                    <div class="mb-6">
+                        <label class="text-xs text-gray-400 block mb-2">HARDWARE</label>
+                        <select id="device" class="w-full bg-black border border-white/20 p-2 rounded text-sm focus:border-accent outline-none">
+                            <option value="mobile">MÓVIL (ALTA)</option>
+                            <option value="tablet">TABLET (MEDA)</option>
+                            <option value="pc">PC / EMULADOR (BAJA)</option>
+                        </select>
+                    </div>
+
+                    <!-- Checklist -->
+                    <div class="mb-8">
+                        <label class="text-xs text-gray-400 block mb-3">EFECTOS ACTIVOS</label>
+                        <div class="space-y-2">
+                            <div>
+                                <input type="checkbox" id="effect-red" class="checkbox-custom">
+                                <label for="effect-red" class="checkbox-label block p-3 rounded text-sm font-bold uppercase">
+                                    <i class="fas fa-crosshairs mr-2"></i> Todo Rojo
+                                </label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="effect-smooth" class="checkbox-custom">
+                                <label for="effect-smooth" class="checkbox-label block p-3 rounded text-sm font-bold uppercase">
+                                    <i class="fas fa-wave-square mr-2"></i> Mira Suave
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="generateInfinite()" class="btn-glitch w-full py-4 rounded shadow-lg flex items-center justify-center gap-2">
+                        <i class="fas fa-sync-alt" id="sync-icon"></i>
+                        GENERAR NUEVA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de Resultados -->
+            <div class="lg:col-span-8">
+                <div class="glass-card p-8 rounded-lg min-h-full">
+                    <div class="flex justify-between items-center mb-10">
+                        <h2 class="text-xl uppercase border-l-4 border-accent pl-4">Matriz de Sensibilidad</h2>
+                        <span class="text-xs text-accent scanning">ACTIVO: SISTEMA DE VARIACIÓN</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6" id="matrix">
+                        <!-- Cada mira es visible -->
+                        <div class="value-card p-4 flex justify-between items-center bg-white/5">
+                            <span class="text-gray-400 text-sm uppercase">General</span>
+                            <span id="v-general" class="text-3xl font-bold text-accent">0</span>
+                        </div>
+                        <div class="value-card p-4 flex justify-between items-center bg-white/5">
+                            <span class="text-gray-400 text-sm uppercase">Punto Rojo</span>
+                            <span id="v-reddot" class="text-3xl font-bold text-accent">0</span>
+                        </div>
+                        <div class="value-card p-4 flex justify-between items-center bg-white/5">
+                            <span class="text-gray-400 text-sm uppercase">Mira x2</span>
+                            <span id="v-x2" class="text-3xl font-bold text-accent">0</span>
+                        </div>
+                        <div class="value-card p-4 flex justify-between items-center bg-white/5">
+                            <span class="text-gray-400 text-sm uppercase">Mira x4</span>
+                            <span id="v-x4" class="text-3xl font-bold text-accent">0</span>
+                        </div>
+                        <div class="value-card p-4 flex justify-between items-center bg-white/5">
+                            <span class="text-gray-400 text-sm uppercase">Francotirador</span>
+                            <span id="v-awm" class="text-3xl font-bold text-accent">0</span>
+                        </div>
+                        <div class="value-card p-4 flex justify-between items-center bg-white/5">
+                            <span class="text-gray-400 text-sm uppercase">Cámara Libre</span>
+                            <span id="v-look" class="text-3xl font-bold text-accent">0</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 p-4 border border-dashed border-accent/30 rounded text-center">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em]">Hash de Configuración</p>
+                        <p id="hash-code" class="text-xs text-accent mt-1">#0000-0000-0000</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function generateInfinite() {
+            const device = document.getElementById('device').value;
+            const effectRed = document.getElementById('effect-red').checked;
+            const effectSmooth = document.getElementById('effect-smooth').checked;
+            const syncIcon = document.getElementById('sync-icon');
+
+            // Efecto visual de rotación
+            syncIcon.style.transform = `rotate(${Math.random() * 360}deg)`;
+            syncIcon.style.transition = 'all 0.4s';
+
+            // 1. Definir Semilla Base Aleatoria según Dispositivo (Simetría de Rango)
+            let min, max;
+            if (device === 'mobile') { min = 150; max = 200; }
+            else if (device === 'tablet') { min = 100; max = 160; }
+            else { min = 40; max = 95; }
+
+            // El "Punto de Simetría" es aleatorio cada vez que haces clic
+            const centerPoint = Math.floor(Math.random() * (max - min + 1)) + min;
+
+            // 2. Lógica de Efectos
+            let variance = 5; // Diferencia mínima entre miras
+            if (effectRed) variance += 8; // Más separación para control de recoil
+            if (effectSmooth) variance -= 3; // Valores más cercanos para suavidad
+
+            // 3. Cálculo de valores Simétricos pero Diferentes
+            // Usamos una oscilación controlada alrededor del punto central
+            const results = {
+                general: centerPoint,
+                reddot: clamp(centerPoint - (variance * 0.5)),
+                x2: clamp(centerPoint + (variance * 0.3)),
+                x4: clamp(centerPoint - (variance * 0.8)),
+                awm: clamp(centerPoint * 0.5 + (Math.random() * 10)),
+                look: clamp(centerPoint * 0.9)
+            };
+
+            // Aplicar a la UI con micro-retraso para efecto visual
+            Object.keys(results).forEach((key, i) => {
+                setTimeout(() => {
+                    document.getElementById(`v-${key}`).innerText = Math.round(results[key]);
+                }, i * 50);
+            });
+
+            // Generar Hash aleatorio
+            document.getElementById('hash-code').innerText = 
+                `#${Math.random().toString(16).substr(2, 4).toUpperCase()}-` +
+                `${Math.random().toString(16).substr(2, 4).toUpperCase()}-` +
+                `${Math.random().toString(16).substr(2, 4).toUpperCase()}`;
+        }
+
+        function clamp(val) {
+            return Math.min(200, Math.max(0, val));
+        }
+
+        // Generar una inicial al cargar
+        window.onload = generateInfinite;
+    </script>
+</body>
+</html>
